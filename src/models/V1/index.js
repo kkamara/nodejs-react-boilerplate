@@ -27,20 +27,20 @@ if ('production' !== config.nodeEnv) {
 }
 
 const sequelizeOptions = {
-     port: seqConfig.port || 3306,
-     dialect: seqConfig.dialect, /* 'mysql' | 'postgres' | 'sqlite' | 'mariadb' */
-     storage: seqConfig.storage || false, // when sqlite dialect
-     define: {
-        timestamps: false,
-        paranoid: true,
-     },
-     logging,
-     pool: {
-        max: 5,
-        min: 0,
-        acquire: 30000,
-        idle: 10000,
-     },
+  port: seqConfig.port || 3306,
+  dialect: seqConfig.dialect, /* 'mysql' | 'postgres' | 'sqlite' | 'mariadb' */
+  storage: seqConfig.storage || false, // when sqlite dialect
+  define: {
+    timestamps: false,
+    paranoid: true,
+  },
+  logging,
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000,
+  },
 };
 
 sequelize = new Sequelize(
